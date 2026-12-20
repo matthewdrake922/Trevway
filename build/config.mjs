@@ -4,7 +4,7 @@ export const CONFIG = {
   siteUrl: 'https://trevway.com',
 
   // Google Analytics 4 measurement ID, like 'G-XXXXXXXXXX'. Empty = analytics off.
-  gaId: '',
+  gaId: 'G-GNJDT63PTN',
   // Meta Pixel ID (a long number, as a string). Empty = pixel off.
   metaPixelId: '',
 
