@@ -6,7 +6,7 @@ export const CONFIG = {
   // Google Analytics 4 measurement ID, like 'G-XXXXXXXXXX'. Empty = analytics off.
   gaId: 'G-GNJDT63PTN',
   // Meta Pixel ID (a long number, as a string). Empty = pixel off.
-  metaPixelId: '',
+  metaPixelId: '1182634801181829',
 
   blueworks: {
     // BlueWorks intake form "Website" (slug website-ba1420).
