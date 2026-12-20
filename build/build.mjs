@@ -173,6 +173,8 @@ function headerHtml(route) {
   h = h.replace('<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">', '<div data-menu hidden>');
   h = h.replace('<sc-if value="{{svcOpen}}" hint-placeholder-val="{{ false }}">', '<div data-svc id="menu-services" hidden>');
   h = h.replace(/<\/sc-if>/g, '</div>');
+  // keep "Get a Free Quote" as one flex item so the button gap doesn't double the word space
+  h = h.replace(/<span class="hqx">Get a <\/span>Free Quote/g, '<span><span class="hqx">Get a </span>Free Quote</span>');
   h = h.replace('onClick="{{toggle}}" aria-label="Open menu"', 'data-menu-open aria-label="Open menu" aria-expanded="false" aria-haspopup="dialog"');
   h = h.replace(/onClick="\{\{close\}\}"/g, 'data-menu-close');
   h = h.replace('onClick="{{toggleSvc}}" aria-expanded="{{svcOpen}}"', 'data-svc-toggle aria-expanded="false" aria-controls="menu-services"');
