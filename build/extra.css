@@ -28,6 +28,7 @@ div:has(> input[data-ba]:focus-visible){outline:2px solid #4d84ff;outline-offset
 @media (max-width: 899px) and (max-aspect-ratio: 4/5) {
   [style*="--mpos"] { object-position: var(--mpos) !important; }
   video.is-portrait { object-position: 50% 50% !important; }
+  [style*="--ovm"] { background: var(--ovm) !important; }
 }
 
 /* About hero on phones: the whole photo as a strip at the bottom, text above it. */

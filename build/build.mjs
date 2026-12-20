@@ -98,6 +98,39 @@ function phonePos(key, style) {
   return `${style}; --mpos: ${PHONE_POS[key]}% ${y}`;
 }
 
+// Hero overlay strength per page, so every hero is as bright as the benchmark: the
+// window cleaning scene that opens the home video. Each number scales how much of the
+// photo shows through the navy gradient (1 = the canvas overlay). Measured from the
+// average brightness of each hero's photo, or the whole video, as cropped at
+// 1440x900 (desktop) and 390x844 (phone). Re-measure if a hero photo changes.
+const HERO_OVERLAY = {
+  '/': { desktop: 0.97, phone: 0.95 },
+  '/quote/': { desktop: 1.50, phone: 0.93 },
+  '/about/': { desktop: 0.82 },
+  '/contact/': { desktop: 1.39, phone: 0.87 },
+  '/reviews/': { desktop: 0.95, phone: 0.79 },
+  '/services/': { desktop: 0.96, phone: 0.91 },
+  '/season-pass/': { desktop: 1.45, phone: 0.91 },
+  '/service-areas/': { desktop: 1.36, phone: 1.01 },
+  '/window-cleaning/': { desktop: 0.94, phone: 1.08 },
+  '/gutter-cleaning/': { desktop: 0.93, phone: 0.77 },
+  '/pressure-washing/': { desktop: 0.95, phone: 0.86 },
+};
+const OVERLAY_STOPS = [[0, 0.86], [40, 0.8], [72, 0.62], [100, 0.9]];
+const OVERLAY_CSS = 'linear-gradient(180deg, rgba(13,20,38,.86) 0%, rgba(13,20,38,.8) 40%, rgba(13,20,38,.62) 72%, rgba(13,20,38,.9) 100%)';
+function overlay(k) {
+  return 'linear-gradient(180deg, ' + OVERLAY_STOPS.map(([at, a]) => `rgba(13,20,38,${(1 - (1 - a) * k).toFixed(3)}) ${at}%`).join(', ') + ')';
+}
+function fixOverlay(html, route) {
+  const f = HERO_OVERLAY[route];
+  if (!f) return html;
+  const i = html.indexOf(`background: ${OVERLAY_CSS}`);
+  if (i < 0 || i > html.indexOf('</section>')) throw new Error(route + ': hero overlay not found');
+  let style = `background: ${overlay(f.desktop)}`;
+  if (f.phone) style += `; --ovm: ${overlay(f.phone)}`;
+  return html.slice(0, i) + style + html.slice(i + `background: ${OVERLAY_CSS}`.length);
+}
+
 function attr(tag, name) {
   const m = tag.match(new RegExp(`\\s${name}="([^"]*)"`));
   return m ? m[1] : null;
@@ -330,7 +363,7 @@ function buildPage(page) {
   body = fixLinks(body);
   body = body.replace(/ hint-[a-z-]+="[^"]*"/g, '');
   body = body.replace(/\s+onsubmit="return false"/g, '');
-  const { html, preload } = fixMedia(body);
+  const { html, preload } = fixMedia(fixOverlay(body, page.route));
   if (/\{\{|<sc-|<dc-import|\.dc\.html/.test(html)) throw new Error(page.route + ': leftover template syntax ' + html.match(/\{\{[^}]*\}\}|<sc-[a-z]+|<dc-import|\S+\.dc\.html/)[0]);
   const main = html.replace(/^<div style="width: 100%;/, '<div id="top" style="width: 100%;');
   const doc = head(page, preload) + main + '\n</body>\n</html>\n';
