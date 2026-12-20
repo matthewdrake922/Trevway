@@ -110,7 +110,7 @@ const HERO_OVERLAY = {
   '/contact/': { desktop: 1.39, phone: 0.87 },
   '/reviews/': { desktop: 0.95, phone: 0.79 },
   '/services/': { desktop: 0.96, phone: 0.91 },
-  '/season-pass/': { desktop: 1.2, phone: 0.8 }, // set darker by hand: the blue heading needs more contrast
+  '/season-pass/': { desktop: 0.9, phone: 0.65 }, // set darker by hand: the blue heading needs more contrast
   '/service-areas/': { desktop: 1.36, phone: 1.01 },
   '/window-cleaning/': { desktop: 0.94, phone: 1.08 },
   '/gutter-cleaning/': { desktop: 0.93, phone: 0.77 },
