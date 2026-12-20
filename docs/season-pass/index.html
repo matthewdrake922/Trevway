@@ -119,6 +119,12 @@ div:has(> input[data-ba]:focus-visible){outline:2px solid #4d84ff;outline-offset
   [style*="--mpos"] { object-position: var(--mpos) !important; }
   video.is-portrait { object-position: 50% 50% !important; }
 }
+/* About hero on phones: the whole photo as a strip at the bottom, text above it. */
+@media (max-width: 899px) and (max-aspect-ratio: 4/5) {
+  section:has(> img[data-strip]) { padding-bottom: 50vw; min-height: 0 !important; }
+  img[data-strip] { top: auto !important; bottom: 0 !important; height: auto !important; aspect-ratio: 1290 / 725; object-position: 50% 50% !important; }
+  img[data-strip] + div { background: linear-gradient(180deg, #0d1426 0%, #0d1426 calc(100% - 56vw), rgba(13,20,38,.55) calc(100% - 44vw), rgba(13,20,38,.12) calc(100% - 30vw), rgba(13,20,38,.05) 100%) !important; }
+}
 </style>
 <script>window.TREVWAY={"ga":"","pixel":""};</script>
 <script defer src="/assets/site.75b38199.js"></script>

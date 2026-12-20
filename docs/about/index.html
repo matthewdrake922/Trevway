@@ -119,6 +119,12 @@ div:has(> input[data-ba]:focus-visible){outline:2px solid #4d84ff;outline-offset
   [style*="--mpos"] { object-position: var(--mpos) !important; }
   video.is-portrait { object-position: 50% 50% !important; }
 }
+/* About hero on phones: the whole photo as a strip at the bottom, text above it. */
+@media (max-width: 899px) and (max-aspect-ratio: 4/5) {
+  section:has(> img[data-strip]) { padding-bottom: 50vw; min-height: 0 !important; }
+  img[data-strip] { top: auto !important; bottom: 0 !important; height: auto !important; aspect-ratio: 1290 / 725; object-position: 50% 50% !important; }
+  img[data-strip] + div { background: linear-gradient(180deg, #0d1426 0%, #0d1426 calc(100% - 56vw), rgba(13,20,38,.55) calc(100% - 44vw), rgba(13,20,38,.12) calc(100% - 30vw), rgba(13,20,38,.05) 100%) !important; }
+}
 </style>
 <script>window.TREVWAY={"ga":"","pixel":""};</script>
 <script defer src="/assets/site.75b38199.js"></script>
@@ -127,7 +133,7 @@ div:has(> input[data-ba]:focus-visible){outline:2px solid #4d84ff;outline-offset
 <body>
 <div id="top" style="width: 100%; font-family: 'DM Sans', system-ui, sans-serif; color: #0b1020; background: #fff; -webkit-font-smoothing: antialiased">
 <section style="position: relative; min-height: 760px; display: flex; flex-direction: column; background: #0d1426; color: #fff; overflow: hidden">
-<img fetchpriority="high" src="/assets/img/matt-drake-and-tyler-arneson-co-1280.webp" srcset="/assets/img/matt-drake-and-tyler-arneson-co-640.webp 640w, /assets/img/matt-drake-and-tyler-arneson-co-1280.webp 1280w, /assets/img/matt-drake-and-tyler-arneson-co-1290.webp 1290w" sizes="100vw" width="1290" height="725" alt="Matt Drake and Tyler Arneson, co-founders of Trevway, with the truck and window cleaning poles" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 50%">
+<img data-strip fetchpriority="high" src="/assets/img/matt-drake-and-tyler-arneson-co-1280.webp" srcset="/assets/img/matt-drake-and-tyler-arneson-co-640.webp 640w, /assets/img/matt-drake-and-tyler-arneson-co-1280.webp 1280w, /assets/img/matt-drake-and-tyler-arneson-co-1290.webp 1290w" sizes="100vw" width="1290" height="725" alt="Matt Drake and Tyler Arneson, co-founders of Trevway, with the truck and window cleaning poles" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 50%">
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,20,38,.86) 0%, rgba(13,20,38,.8) 40%, rgba(13,20,38,.62) 72%, rgba(13,20,38,.9) 100%)" aria-hidden="true"></div>
 <div style="position: relative; z-index: 20"><div style="position: relative; z-index: 20; padding: 20px clamp(16px, 4vw, 48px) 0; font-family: 'DM Sans', system-ui, sans-serif; color: #ffffff">
 <nav class="hbar" style="max-width: 1280px; margin: 0 auto; min-height: 76px; box-sizing: border-box; background: rgba(10,15,30,0.62); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 18px 40px rgba(3,6,14,0.35); border-radius: 18px; padding: 10px 10px 10px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
