@@ -115,9 +115,14 @@ div:has(> input[data-ba]:focus-visible){outline:2px solid #4d84ff;outline-offset
 .mk-home .hl1{right:82px;top:50%;transform:translateY(-62%);font:700 32px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em}
 .mk-home .hl2{right:82px;top:50%;transform:translateY(80%);font-size:16px;font-weight:600;color:#004eff}
 @media (max-width:640px){.mk span{font-size:13px}.mk{width:11px;height:11px}.mk-home{width:44px;height:44px}.mk-home svg{width:24px}.mk-home .hl1{font-size:22px;right:58px}.mk-home .hl2{font-size:12px;right:58px}}
+/* Phone heroes: keep the subject in the middle of a tall, narrow screen. */
+@media (max-width: 899px) and (max-aspect-ratio: 4/5) {
+  [style*="--mpos"] { object-position: var(--mpos) !important; }
+  video.is-portrait { object-position: 50% 50% !important; }
+}
 </style>
 <script>window.TREVWAY={"ga":"","pixel":""};</script>
-<script defer src="/assets/site.554eb7a0.js"></script>
+<script defer src="/assets/site.75b38199.js"></script>
 
 </head>
 <body>

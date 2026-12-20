@@ -82,6 +82,22 @@ const VIDEOS = {
   '64d0a94b41b8a31605a88ff7402b6351': 'gutter-cleaning',
 };
 
+// Where the subject sits on a phone. The phone hero shows about a third of a 16:9 frame,
+// so these move the crop so the person or house is in the middle of the screen.
+// Videos: the poster (first frame). Once the portrait cut loads it is centred already.
+const PHONE_POS = {
+  'home': 56, 'window-cleaning': 67, 'pressure-washing': 9, 'gutter-cleaning': 91,
+  'a-large-stone-home-with-clean': 67,
+  'a-trevway-tech-squeegeeing-a-window': 75,
+  'aerial-view-of-a-twin-cities': 57,
+  'a-large-stone-home-after-a': 57,
+};
+function phonePos(key, style) {
+  if (!(key in PHONE_POS)) return style;
+  const y = ((style || '').match(/object-position:\s*\S+\s+(\S+?)(;|$)/) || [])[1] || '50%';
+  return `${style}; --mpos: ${PHONE_POS[key]}% ${y}`;
+}
+
 function attr(tag, name) {
   const m = tag.match(new RegExp(`\\s${name}="([^"]*)"`));
   return m ? m[1] : null;
@@ -97,7 +113,7 @@ function fixMedia(html) {
     const pid = attr(tag, 'poster').replace('/_blob/', '');
     const name = VIDEOS[id];
     if (!name) throw new Error('Unknown video ' + id);
-    for (const s of ['720', '1080']) {
+    for (const s of ['720', '1080', 'portrait']) {
       fs.copyFileSync(path.join(MEDIA, 'video', `${name}-${s}.mp4`), path.join(OUT, 'assets', 'video', `${name}-${s}.mp4`));
     }
     const p = imgInfo(pid, name + ' video poster');
@@ -106,8 +122,8 @@ function fixMedia(html) {
       heroDone = true;
       preload = `<link rel="preload" as="image" href="${small.url}" fetchpriority="high">`;
     }
-    const style = attr(tag, 'style');
-    return `<video data-src-sm="/assets/video/${name}-720.mp4" data-src-lg="/assets/video/${name}-1080.mp4" poster="${small.url}" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" style="${style}">`;
+    const style = phonePos(name, attr(tag, 'style'));
+    return `<video data-src-sm="/assets/video/${name}-720.mp4" data-src-lg="/assets/video/${name}-1080.mp4" data-src-portrait="/assets/video/${name}-portrait.mp4" poster="${small.url}" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" style="${style}">`;
   });
   html = html.replace(/<img\b[^>]*>/g, (tag, off) => {
     const src = attr(tag, 'src');
@@ -123,6 +139,8 @@ function fixMedia(html) {
     if (eager) {
       heroDone = true;
       t = t.replace('<img ', '<img fetchpriority="high" ');
+      const key = Object.keys(PHONE_POS).find((k) => info.src.includes('/' + k + '-'));
+      if (key) t = t.replace(/style="([^"]*)"/, (m, st) => `style="${phonePos(key, st)}"`);
       preload = `<link rel="preload" as="image" imagesrcset="${info.srcset}" imagesizes="100vw" fetchpriority="high">`;
     } else {
       t = t.replace('<img ', '<img loading="lazy" decoding="async" ');

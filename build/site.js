@@ -79,8 +79,13 @@
   function startVideos() {
     if (reduceMotion.matches || saveData) return;
     var big = window.matchMedia('(min-width: 900px)').matches;
+    var tall = window.matchMedia('(max-width: 640px) and (orientation: portrait)').matches;
     videos.forEach(function (v) {
-      if (!v.src) v.src = v.getAttribute(big ? 'data-src-lg' : 'data-src-sm');
+      if (!v.src) {
+        var key = big ? 'data-src-lg' : (tall && v.hasAttribute('data-src-portrait') ? 'data-src-portrait' : 'data-src-sm');
+        if (key === 'data-src-portrait') v.addEventListener('loadeddata', function () { v.classList.add('is-portrait'); }, { once: true });
+        v.src = v.getAttribute(key);
+      }
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     });
   }
