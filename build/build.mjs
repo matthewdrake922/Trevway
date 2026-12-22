@@ -106,7 +106,7 @@ function phonePos(key, style) {
 const HERO_OVERLAY = {
   '/': { desktop: 0.97, phone: 0.95 },
   '/quote/': { desktop: 1.50, phone: 0.93 },
-  '/about/': { desktop: 0.82 },
+  '/about/': { desktop: 0.82, phone: 1 },
   '/contact/': { desktop: 1.39, phone: 0.87 },
   '/reviews/': { desktop: 0.95, phone: 0.79 },
   '/services/': { desktop: 0.96, phone: 0.91 },
@@ -174,8 +174,6 @@ function fixMedia(html) {
       t = t.replace('<img ', '<img fetchpriority="high" ');
       const key = Object.keys(PHONE_POS).find((k) => info.src.includes('/' + k + '-'));
       if (key) t = t.replace(/style="([^"]*)"/, (m, st) => `style="${phonePos(key, st)}"`);
-      // Photos with two people too far apart for a phone crop show whole, as a strip under the text.
-      if (info.src.includes('/matt-drake-and-tyler-arneson-co-')) t = t.replace('<img ', '<img data-strip ');
       preload = `<link rel="preload" as="image" imagesrcset="${info.srcset}" imagesizes="100vw" fetchpriority="high">`;
     } else {
       t = t.replace('<img ', '<img loading="lazy" decoding="async" ');
