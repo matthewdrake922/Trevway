@@ -365,7 +365,10 @@ function buildPage(page) {
   body = body.replace(/\s+onsubmit="return false"/g, '');
   const { html, preload } = fixMedia(fixOverlay(body, page.route));
   if (/\{\{|<sc-|<dc-import|\.dc\.html/.test(html)) throw new Error(page.route + ': leftover template syntax ' + html.match(/\{\{[^}]*\}\}|<sc-[a-z]+|<dc-import|\S+\.dc\.html/)[0]);
-  const main = html.replace(/^<div style="width: 100%;/, '<div id="top" style="width: 100%;');
+  // Blue words in headings on navy: the brand's on-dark blue (#4D84FF, 5.3:1 on navy)
+  // instead of #004EFF (3.1:1). These spans only appear on navy sections; buttons keep #004EFF.
+  const main = html.replace(/<span style="color: #004eff">/g, '<span style="color: #4d84ff">')
+    .replace(/^<div style="width: 100%;/, '<div id="top" style="width: 100%;');
   const doc = head(page, preload) + main + '\n</body>\n</html>\n';
   const file = page.route === '/' ? 'index.html' : page.route === '/404/' ? '404.html' : page.route.slice(1) + 'index.html';
   write(path.join(OUT, file), doc);
